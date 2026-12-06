@@ -1,16 +1,7 @@
-# USBDeviceDetecotrApp
+# USBDeviceDetectorApp
 
-**Still being implemented.**
+USBDeviceDetectorApp is a macOS utility that mutes selected CoreAudio inputs when a named USB device is removed and unmutes them when it is connected. It can also request that configured applications quit when the Mac goes to sleep. The main window displays activity messages for these events.
 
-This is an application that toggles the mute state of existing audio devices when the USB device specified by name is connected/removed.
+Use macOS 12 or later and an audio input with a writable CoreAudio mute control. Before launching the app, set `Trigger Device Name` inside the `USB Detection` preference dictionary and use `Device Matching Patterns` to limit which inputs the app can change. An empty pattern list allows every input with a writable mute control. Restart the app after editing its preferences. See the [configuration guide](Developer/Configuration.md) for the exact keys and an example.
 
-## Observing a USB Device
-
-A USB device to be observed is specified by `Trigger Device Name` key in this app's UserDefaults. 
-
-If you want to observe a USB device named `Microsoft® 2.4GHz Transceiver v9.0`, set the name to the value of `Trigger Device Name` key using the following command.
-
-```
-defaults write jp.ez-net.USBDeviceDetectorApp "Trigger Device Name" "Microsoft® 2.4GHz Transceiver v9.0"
-```
-> If you modified this app's configuration by the property list file directly, it seems to need to execute `defaults read jp.ez-net.USBDeviceDetector` in terminal.
+For building from source and maintaining the project, see the [developer guide](Developer/README.md).

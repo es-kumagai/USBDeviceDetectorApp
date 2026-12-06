@@ -8,10 +8,20 @@
 import Foundation
 import CoreAudio
 
+/// The static adapter for CoreAudio hardware and audio-object properties.
+///
+/// It enumerates devices through the system object and translates CoreAudio status codes into domain errors or
+/// empty property values according to the operation. Returned `Data` owns the allocated byte storage after a successful read.
 final class AudioObjectController {
     
+    /// The CoreAudio system object used for hardware-wide queries.
     static let systemObject = AudioObjectID(kAudioObjectSystemObject)
     
+    /// The currently enumerated CoreAudio devices, as object-ID handles.
+    ///
+    /// An empty device-list payload produces an empty array.
+    ///
+    /// - Throws: `AudioObjectOperationError` if the device-list property is absent or its data cannot be read.
     static var devices: Array<AudioDevice> {
         
         get throws {
@@ -24,13 +34,27 @@ final class AudioObjectController {
     }
 }
 
+/// Unqualified queries and raw property data transfers for a CoreAudio object.
 internal extension AudioObjectController {
 
+    /// Checks for a property at the given CoreAudio address.
+    ///
+    /// - Parameters:
+    ///   - property: The selector, scope, and element to query.
+    ///   - object: The CoreAudio object ID to query.
+    /// - Returns: `true` when CoreAudio reports that the property exists for the object.
     static func propertyExists(_ property: AudioProperty, on object: AudioObjectID) -> Bool {
 
         return AudioObjectHasProperty(object, property.address)
     }
 
+    /// Queries whether the addressed property can be written.
+    ///
+    /// - Parameters:
+    ///   - property: The selector, scope, and element to query.
+    ///   - object: The CoreAudio object ID to query.
+    /// - Returns: Whether CoreAudio reports the property as writable.
+    /// - Throws: `AudioObjectOperationError.propertyOperationFailure` with the status of a failed query.
     static func propertySettable(_ property: AudioProperty, on object: AudioObjectID) throws -> Bool {
         
         var settable: DarwinBoolean = false
@@ -44,6 +68,13 @@ internal extension AudioObjectController {
         return settable.boolValue
     }
     
+    /// Queries the byte size of an unqualified property value.
+    ///
+    /// - Parameters:
+    ///   - property: The selector, scope, and element to query.
+    ///   - object: The CoreAudio object ID to query.
+    /// - Returns: The size in bytes, or zero when the size query returns a failure status.
+    /// - Throws: `AudioObjectOperationError.propertyNotExist` when the property is absent.
     static func propertyValueSize(of property: AudioProperty, on object: AudioObjectID) throws -> UInt32 {
         
         guard propertyExists(property, on: object) else {
@@ -66,6 +97,14 @@ internal extension AudioObjectController {
         return size.pointee
     }
 
+    /// Reads the unqualified property value into owned byte storage.
+    ///
+    /// - Parameters:
+    ///   - property: The selector, scope, and element to read.
+    ///   - object: The CoreAudio object ID to read.
+    /// - Returns: The bytes actually read, or an empty value when the size query fails or reports zero bytes.
+    /// - Throws: `AudioObjectOperationError.propertyNotExist` for an absent property or
+    ///   `AudioObjectOperationError.propertyGetFailure` for a failed data read.
     static func `get`(_ property: AudioProperty, from object: AudioObjectID) throws -> AudioObjectPropertyValue {
     
         var size = try propertyValueSize(of: property, on: object)
@@ -90,6 +129,14 @@ internal extension AudioObjectController {
         return AudioObjectPropertyValue(data: data)
     }
     
+    /// Writes the supplied bytes to a writable CoreAudio property.
+    ///
+    /// - Parameters:
+    ///   - value: The payload in the format expected by the property.
+    ///   - property: The selector, scope, and element to write.
+    ///   - object: The CoreAudio object ID to update.
+    /// - Throws: `AudioObjectOperationError` if the property is absent, its writability query fails, it is read-only,
+    ///   or the data write fails.
     static func `set`(_ value: AudioObjectPropertyValue, for property: AudioProperty, to object: AudioObjectID) throws {
         
         guard propertyExists(property, on: object) else {
