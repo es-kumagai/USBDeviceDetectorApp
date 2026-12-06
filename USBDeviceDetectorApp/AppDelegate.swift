@@ -9,6 +9,9 @@ import Cocoa
 import USBDeviceDetector
 import ApplicationStateDetector
 
+/// The application lifecycle and menu bar entry points.
+///
+/// Owns the two detectors and keeps their lifetime independent of the settings and log windows.
 @main
 @objcMembers
 class AppDelegate: NSObject, NSApplicationDelegate {
@@ -17,8 +20,38 @@ class AppDelegate: NSObject, NSApplicationDelegate {
     var mutableAudioDeviceController = try! MutableAudioDeviceController()
     var usbDeviceDetector = USBDeviceDetector(notificationCenter: NSWorkspace.shared.notificationCenter)
     var applicationStateDetector = ApplicationStateDetector()
+
+    /// The menu bar item retained for the lifetime of the app.
+    private var statusItem: NSStatusItem?
+
+    /// The settings window, created on first use and reused on subsequent requests.
+    private lazy var settingsWindowController = SettingsWindowController()
+
+    /// The log window, loaded at launch so its view receives startup logs.
+    private lazy var activityLogWindowController = NSStoryboard(name: "Main", bundle: nil)
+        .instantiateController(withIdentifier: "ActivityLogWindow") as? NSWindowController
+
+    /// The display name from the bundle's localized metadata.
+    private var displayName: String {
+        Bundle.main.object(forInfoDictionaryKey: "CFBundleDisplayName") as? String ?? "USB Device Detector"
+    }
     
+    /// Start monitoring and install the menu bar item without opening windows.
+    ///
+    /// - Parameter aNotification: The application launch notification.
     func applicationDidFinishLaunching(_ aNotification: Notification) {
+
+        let appName = displayName
+        if let applicationMenu = NSApp.mainMenu?.items.first {
+            applicationMenu.title = appName
+            applicationMenu.submenu?.title = appName
+        }
+
+        let logWindow = activityLogWindowController?.window
+        logWindow?.isRestorable = false
+        logWindow?.title = appName
+        _ = logWindow?.contentViewController?.view
+        installStatusItem()
 
         mutableAudioDeviceController.deviceMatchingPatterns = configuration.usbDetection.deviceMatchingPatterns
         
@@ -69,19 +102,37 @@ class AppDelegate: NSObject, NSApplicationDelegate {
         return true
     }
     
-    @IBAction func showPreferencesInFinder(_ sender: Any) {
-        
-        guard let libraryPath = NSSearchPathForDirectoriesInDomains(.libraryDirectory, .userDomainMask, true).first else {
-            
-            return
-        }
+    /// Activate the app and show its settings window.
+    ///
+    /// - Parameter sender: The menu item that requested settings.
+    @IBAction func showSettings(_ sender: Any?) {
+        NSApp.activate()
+        settingsWindowController.showWindow(sender)
+    }
 
-        let bundleIdentifier = Bundle.main.bundleIdentifier!
-        let url = URL(fileURLWithPath: libraryPath)
-            .appendingPathComponent("Preferences")
-            .appendingPathComponent("\(bundleIdentifier).plist")
-        
-        NSWorkspace.shared.activateFileViewerSelecting([url])
+    /// Activate the app and show the existing activity log window.
+    ///
+    /// - Parameter sender: The menu item that requested the log.
+    @IBAction func showActivityLog(_ sender: Any?) {
+        NSApp.activate()
+        activityLogWindowController?.showWindow(sender)
+    }
+
+    /// Install the icon and connect the commands available from the menu bar.
+    private func installStatusItem() {
+        let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.squareLength)
+        let image = NSImage(systemSymbolName: "cable.connector", accessibilityDescription: displayName)
+        image?.isTemplate = true
+        item.button?.image = image
+        item.button?.toolTip = displayName
+
+        let menu = NSMenu()
+        menu.addItem(withTitle: "Settings…", action: #selector(showSettings(_:)), keyEquivalent: ",").target = self
+        menu.addItem(withTitle: "Activity Log", action: #selector(showActivityLog(_:)), keyEquivalent: "").target = self
+        menu.addItem(.separator())
+        menu.addItem(withTitle: "Quit", action: #selector(NSApplication.terminate(_:)), keyEquivalent: "q").target = NSApp
+        item.menu = menu
+        statusItem = item
     }
 }
 

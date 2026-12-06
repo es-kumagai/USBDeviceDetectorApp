@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		A35B05672EF7001100000001 /* SettingsWindowController.swift in Sources */ = {isa = PBXBuildFile; fileRef = A35B05672EF7001100000002 /* SettingsWindowController.swift */; };
 		B141529B27E48F4100B99ECC /* USBDeviceDetector in Frameworks */ = {isa = PBXBuildFile; productRef = B141529A27E48F4100B99ECC /* USBDeviceDetector */; };
 		B14152A327E9A92200B99ECC /* Configuration.swift in Sources */ = {isa = PBXBuildFile; fileRef = B14152A227E9A92200B99ECC /* Configuration.swift */; };
 		B163F9042744E85C002E8B99 /* AudioDevice.swift in Sources */ = {isa = PBXBuildFile; fileRef = B163F9032744E85C002E8B99 /* AudioDevice.swift */; };
@@ -75,6 +76,8 @@
 /* End PBXCopyFilesBuildPhase section */
 
 /* Begin PBXFileReference section */
+		A35B05672EF7001100000002 /* SettingsWindowController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SettingsWindowController.swift; sourceTree = "<group>"; };
+		A35B05672EF7001100000003 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
 		B14152A227E9A92200B99ECC /* Configuration.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Configuration.swift; sourceTree = "<group>"; };
 		B14152BC27EA052900B99ECC /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		B163F9032744E85C002E8B99 /* AudioDevice.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioDevice.swift; sourceTree = "<group>"; };
@@ -143,6 +146,7 @@
 		B1B7251F28FDA3D800F6EC86 /* Settings */ = {
 			isa = PBXGroup;
 			children = (
+				A35B05672EF7001100000002 /* SettingsWindowController.swift */,
 				B1B7252928FDA8A600F6EC86 /* AppStateDetection */,
 				B1B7252828FDA55900F6EC86 /* USBDetection */,
 			);
@@ -211,6 +215,7 @@
 				B1B7251F28FDA3D800F6EC86 /* Settings */,
 				B163F90E27460A5A002E8B99 /* AudioProperty */,
 				B1DD98592740D65B00D36719 /* AppDelegate.swift */,
+				A35B05672EF7001100000003 /* Info.plist */,
 				B14152A227E9A92200B99ECC /* Configuration.swift */,
 				B1DD985B2740D65B00D36719 /* ViewController.swift */,
 				B163F9032744E85C002E8B99 /* AudioDevice.swift */,
@@ -273,6 +278,7 @@
 				B1DD98522740D65B00D36719 /* Sources */,
 				B1DD98532740D65B00D36719 /* Frameworks */,
 				B1DD98542740D65B00D36719 /* Resources */,
+				A35B05672EF7001100000004 /* Set Finder Display Name */,
 				B1BA3F2D2743E1E1007FD967 /* Embed Frameworks */,
 			);
 			buildRules = (
@@ -349,6 +355,23 @@
 		};
 /* End PBXResourcesBuildPhase section */
 
+/* Begin PBXShellScriptBuildPhase section */
+		A35B05672EF7001100000004 /* Set Finder Display Name */ = {
+			isa = PBXShellScriptBuildPhase;
+			alwaysOutOfDate = 1;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			name = "Set Finder Display Name";
+			outputPaths = (
+				"$(TARGET_BUILD_DIR)/$(UNLOCALIZED_RESOURCES_FOLDER_PATH)/en.lproj/InfoPlist.strings",
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+			shellPath = /bin/sh;
+			shellScript = "set -eu\n/bin/mkdir -p \"${SCRIPT_OUTPUT_FILE_0%/*}\"\n/usr/bin/printf '\"CFBundleDisplayName\" = \"%s\";\\n\"CFBundleName\" = \"%s\";\\n' \"$APP_DISPLAY_NAME\" \"$APP_DISPLAY_NAME\" > \"$SCRIPT_OUTPUT_FILE_0\"\n";
+		};
+/* End PBXShellScriptBuildPhase section */
+
 /* Begin PBXSourcesBuildPhase section */
 		B1DA050A28F037870000AE20 /* Sources */ = {
 			isa = PBXSourcesBuildPhase;
@@ -371,6 +394,7 @@
 				B163F9062744E9D2002E8B99 /* AudioDeviceError.swift in Sources */,
 				B163F9082744EB55002E8B99 /* AudioObjectProperty.swift in Sources */,
 				B1DD985A2740D65B00D36719 /* AppDelegate.swift in Sources */,
+				A35B05672EF7001100000001 /* SettingsWindowController.swift in Sources */,
 				B19FAD2E2747155D003979F8 /* MutableAudioDeviceController.swift in Sources */,
 				B1DBC477274E4E9F0068D648 /* ActivityLog.swift in Sources */,
 				B163F90B2745445E002E8B99 /* AudioObjectController.swift in Sources */,
@@ -536,7 +560,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
 				MTL_FAST_MATH = YES;
 				ONLY_ACTIVE_ARCH = YES;
@@ -592,7 +616,7 @@
 				GCC_WARN_UNINITIALIZED_AUTOS = YES_AGGRESSIVE;
 				GCC_WARN_UNUSED_FUNCTION = YES;
 				GCC_WARN_UNUSED_VARIABLE = YES;
-				MACOSX_DEPLOYMENT_TARGET = 12.0;
+				MACOSX_DEPLOYMENT_TARGET = 26.0;
 				MTL_ENABLE_DEBUG_INFO = NO;
 				MTL_FAST_MATH = YES;
 				SDKROOT = macosx;
@@ -605,6 +629,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				APP_DISPLAY_NAME = "USB Device Detector (Debug)";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = USBDeviceDetectorApp/USBDeviceDetectorApp.entitlements;
@@ -616,6 +641,8 @@
 				DEVELOPMENT_TEAM = 89282N6UM7;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = USBDeviceDetectorApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
@@ -625,8 +652,9 @@
 					"@executable_path/../Frameworks",
 				);
 				MARKETING_VERSION = 1.1;
-				PRODUCT_BUNDLE_IDENTIFIER = "jp.ez-net.USBDeviceDetectorApp";
-				PRODUCT_NAME = "$(TARGET_NAME)";
+				PRODUCT_BUNDLE_IDENTIFIER = "jp.ez-net.USBDeviceDetectorApp-Debug";
+				PRODUCT_MODULE_NAME = USBDeviceDetectorApp;
+				PRODUCT_NAME = "$(TARGET_NAME)-Debug";
 				SWIFT_EMIT_LOC_STRINGS = YES;
 				SWIFT_STRICT_CONCURRENCY = targeted;
 				SWIFT_VERSION = 5.0;
@@ -637,6 +665,7 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				ALWAYS_EMBED_SWIFT_STANDARD_LIBRARIES = YES;
+				APP_DISPLAY_NAME = "USB Device Detector";
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME = AccentColor;
 				CODE_SIGN_ENTITLEMENTS = USBDeviceDetectorApp/USBDeviceDetectorApp.entitlements;
@@ -648,6 +677,8 @@
 				DEVELOPMENT_TEAM = 89282N6UM7;
 				ENABLE_HARDENED_RUNTIME = YES;
 				GENERATE_INFOPLIST_FILE = YES;
+				INFOPLIST_FILE = USBDeviceDetectorApp/Info.plist;
+				INFOPLIST_KEY_CFBundleDisplayName = "$(PRODUCT_NAME)";
 				INFOPLIST_KEY_LSApplicationCategoryType = "public.app-category.utilities";
 				INFOPLIST_KEY_NSHumanReadableCopyright = "";
 				INFOPLIST_KEY_NSMainStoryboardFile = Main;
