@@ -7,75 +7,74 @@
 
 import CoreAudio
 
+/// An address for a common CoreAudio object property.
+///
+/// The predefined addresses use the global scope and main element. They describe selectors and expected payloads
+/// that callers can query on an audio object supporting those properties.
 final class AudioObjectProperty : AudioProperty {
 
-    /// An AudioClassID that identifies the class from which the class of the
-    /// AudioObject is derived. This value must always be one of the standard classes.
+    /// The standard CoreAudio superclass of the object, as an `AudioClassID`.
     static let baseClass = AudioObjectProperty(selector: kAudioObjectPropertyBaseClass)
     
-    /// An AudioClassID that identifies the class of the AudioObject.
+    /// The object's CoreAudio class, as an `AudioClassID`.
     static let `class` = AudioObjectProperty(selector: kAudioObjectPropertyClass)
 
-    /// An AudioObjectID that identifies the the AudioObject that owns the given
-    /// AudioObject. Note that all AudioObjects are owned by some other AudioObject.
-    /// The only exception is the AudioSystemObject,
-    /// for which the value of this property is kAudioObjectUnknown.
+    /// The owning object's `AudioObjectID`.
+    ///
+    /// CoreAudio reports `kAudioObjectUnknown` for the system object because it has no owner.
     static let owner = AudioObjectProperty(selector: kAudioObjectPropertyOwner)
 
-    /// A CFString that contains the human readable name of the object.
-    /// The caller is responsible for releasing the returned CFObject.
+    /// The object's human-readable name, as a `CFString`.
+    ///
+    /// CoreAudio transfers responsibility for releasing the returned reference to the caller.
     static let name = AudioObjectProperty(selector: kAudioObjectPropertyName)
 
-    /// A CFString that contains the human readable model name of the object.
-    /// The model name differs from kAudioObjectPropertyName in that two objects of the
-    /// same model will have the same value for this property but may have different
-    /// values for kAudioObjectPropertyName.
+    /// The object's human-readable model name, as a `CFString`.
+    ///
+    /// Objects of the same model share this name and can have different instance names.
     static let modelName = AudioObjectProperty(selector: kAudioObjectPropertyModelName)
 
-    /// A CFString that contains the human readable name of the manufacturer of the
-    /// hardware the AudioObject is a part of. The caller is responsible for
-    /// releasing the returned CFObject.
+    /// The hardware manufacturer's name, as a `CFString`.
+    ///
+    /// CoreAudio transfers responsibility for releasing the returned reference to the caller.
     static let manufacturer = AudioObjectProperty(selector: kAudioObjectPropertyManufacturer)
 
-    /// A CFString that contains a human readable name for the given element in the
-    /// given scope. The caller is responsible for releasing the returned CFObject.
+    /// The addressed element's name, as a `CFString`.
+    ///
+    /// CoreAudio transfers responsibility for releasing the returned reference to the caller.
     static let elementName = AudioObjectProperty(selector: kAudioObjectPropertyElementName)
 
-    /// A CFString that contains a human readable name for the category of the given
-    /// element in the given scope. The caller is responsible for releasing the returned CFObject.
+    /// The addressed element's category name, as a `CFString`.
+    ///
+    /// CoreAudio transfers responsibility for releasing the returned reference to the caller.
     static let categoryName = AudioObjectProperty(selector: kAudioObjectPropertyElementCategoryName)
 
-    /// A CFString that contains a human readable name for the number of the given
-    /// element in the given scope. The caller is responsible for releasing the
-    /// returned CFObject.
+    /// The name for the addressed element's number, as a `CFString`.
+    ///
+    /// CoreAudio transfers responsibility for releasing the returned reference to the caller.
     static let numberName = AudioObjectProperty(selector: kAudioObjectPropertyElementNumberName)
 
-    /// An array of AudioObjectIDs that represent all the AudioObjects owned by the
-    /// given object. The qualifier is an array of AudioClassIDs. If it is
-    /// non-empty, the returned array of AudioObjectIDs will only refer to objects
-    /// whose class is in the qualifier array or whose is a subclass of one in the
-    /// qualifier array.
+    /// The array of `AudioObjectID` values for objects owned by the addressed object.
+    ///
+    /// CoreAudio accepts a class-ID qualifier that limits the result to the listed classes and their subclasses.
+    /// The app's raw property reader queries without a qualifier.
     static let ownedObjects = AudioObjectProperty(selector: kAudioObjectPropertyOwnedObjects)
 
-    /// A UInt32 where a value of one indicates that the object's hardware is
-    /// drawing attention to itself, typically by flashing or lighting up its front
-    /// panel display. A value of 0 indicates that this function is turned off. This
-    /// makes it easy for a user to associate the physical hardware with its
-    /// representation in an application. Typically, this property is only supported
-    /// by AudioDevices and AudioBoxes.
+    /// The hardware's identification flag, as a `UInt32`.
+    ///
+    /// A value of one indicates that identification is active, such as a light on the device. Zero indicates it is off.
+    /// This property is typically available on audio devices and audio boxes.
     static let identify = AudioObjectProperty(selector: kAudioObjectPropertyIdentify)
 
-    /// A CFString that contains the human readable serial number for the object.
-    /// This property will typically be implemented by AudioBox and AudioDevice
-    /// objects. Note that the serial number is not defined to be unique in the same
-    /// way that an AudioBox's or AudioDevice's UID property are defined. This is
-    /// purely an informational value. The caller is responsible for releasing the
-    /// returned CFObject.
+    /// The informational serial number, as a `CFString`.
+    ///
+    /// Typically available on audio devices and audio boxes, the value carries no uniqueness guarantee.
+    /// CoreAudio transfers responsibility for releasing the returned reference to the caller.
     static let serialNumber = AudioObjectProperty(selector: kAudioObjectPropertySerialNumber)
 
-    /// A CFString that contains the human readable firmware version for the object.
-    /// This property will typically be implemented by AudioBox and AudioDevice
-    /// objects. Note that this is purely an informational value. The caller is
-    /// responsible for releasing the returned CFObject.
+    /// The informational firmware version, as a `CFString`.
+    ///
+    /// This property is typically available on audio devices and audio boxes.
+    /// CoreAudio transfers responsibility for releasing the returned reference to the caller.
     static let firmwareVersion = AudioObjectProperty(selector: kAudioObjectPropertyFirmwareVersion)
 }
